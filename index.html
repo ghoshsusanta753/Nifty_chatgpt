@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Susanta V21 VIX Calculator</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+.header{
+    background:linear-gradient(135deg,#0ea5e9,#6366f1);
+    padding:30px;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+
+.header h1{
+    margin:0;
+    font-size:34px;
+}
+
+.header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+.container{
+    max-width:650px;
+    margin:auto;
+    padding:15px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:20px;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-size:18px;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#334155;
+    color:white;
+    font-size:18px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    background:#10b981;
+    border:none;
+    border-radius:15px;
+    color:white;
+    font-size:20px;
+    margin-top:25px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#059669;
+}
+
+.result{
+    margin-top:20px;
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table th,
+.table td{
+    border:1px solid #334155;
+    padding:10px;
+    text-align:center;
+}
+
+.table th{
+    background:#0f172a;
+}
+
+.green{
+    color:#22c55e;
+}
+
+.red{
+    color:#ef4444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>Susanta V21</h1>
+<p>NIFTY VIX Expected Move Calculator</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<label>NIFTY Spot</label>
+<input type="number" id="spot" placeholder="Enter NIFTY Spot">
+
+<label>India VIX</label>
+<input type="number" id="vix" placeholder="Enter India VIX">
+
+<label>Trading Days Left</label>
+
+<select id="days">
+<option value="5">5 Trading Days Left</option>
+<option value="4">4 Trading Days Left</option>
+<option value="3">3 Trading Days Left</option>
+<option value="2">2 Trading Days Left</option>
+<option value="1">1 Trading Day Left</option>
+<option value="0">Same Day Expiry</option>
+</select>
+
+<label>Probability of Profit</label>
+
+<select id="pop">
+<option value="95">95%</option>
+<option value="90">90%</option>
+<option value="85">85%</option>
+<option value="80">80%</option>
+</select>
+
+<button onclick="calculate()">
+Calculate Expected Move
+</button>
+
+<div class="result" id="result">
+Waiting for calculation...
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Divisor Table</h2>
+
+<table class="table">
+
+<tr>
+<th>Days</th>
+<th>95%</th>
+<th>90%</th>
+<th>85%</th>
+<th>80%</th>
+</tr>
+
+<tr>
+<td>5</td>
+<td>5.5</td>
+<td>6</td>
+<td>6.5</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>6</td>
+<td>6.5</td>
+<td>7</td>
+<td>7.5</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>7</td>
+<td>7.5</td>
+<td>8</td>
+<td>8.5</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td>1</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+</tr>
+
+<tr>
+<td>Same Day</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let spot=parseFloat(document.getElementById("spot").value);
+let vix=parseFloat(document.getElementById("vix").value);
+
+if(!spot || !vix){
+alert("Please enter NIFTY and VIX");
+return;
+}
+
+let days=document.getElementById("days").value;
+let pop=document.getElementById("pop").value;
+
+let divisor=0;
+
+if(days=="5"){
+if(pop=="95") divisor=5.5;
+if(pop=="90") divisor=6;
+if(pop=="85") divisor=6.5;
+if(pop=="80") divisor=7;
+}
+
+if(days=="4"){
+if(pop=="95") divisor=6;
+if(pop=="90") divisor=6.5;
+if(pop=="85") divisor=7;
+if(pop=="80") divisor=7.5;
+}
+
+if(days=="3"){
+if(pop=="95") divisor=7;
+if(pop=="90") divisor=7.5;
+if(pop=="85") divisor=8;
+if(pop=="80") divisor=8.5;
+}
+
+if(days=="2"){
+if(pop=="95") divisor=8;
+if(pop=="90") divisor=9;
+if(pop=="85") divisor=10;
+if(pop=="80") divisor=11;
+}
+
+if(days=="1"){
+if(pop=="95") divisor=10;
+if(pop=="90") divisor=11;
+if(pop=="85") divisor=12;
+if(pop=="80") divisor=13;
+}
+
+if(days=="0"){
+if(pop=="95") divisor=10;
+if(pop=="90") divisor=11;
+if(pop=="85") divisor=12;
+if(pop=="80") divisor=13;
+}
+
+let move=(spot*vix/100)/divisor;
+
+let upper=spot+move;
+let lower=spot-move;
+
+let pe=Math.floor(lower/50)*50;
+let ce=Math.ceil(upper/50)*50;
+
+document.getElementById("result").innerHTML=
+"<h2>Results</h2>" +
+"Trading Days Left : <b>"+days+"</b><br>" +
+"POP : <b>"+pop+"%</b><br>" +
+"Divisor : <b>"+divisor+"</b><br><br>" +
+
+"Expected Move : <span class='green'><b>"+
+move.toFixed(0)+" Points</b></span><br><br>" +
+
+"Upper Range : <span class='green'><b>"+
+upper.toFixed(0)+"</b></span><br>" +
+
+"Lower Range : <span class='red'><b>"+
+lower.toFixed(0)+"</b></span><br><br>" +
+
+"Suggested PE Strike : <b>"+
+pe+" PE</b><br>" +
+
+"Suggested CE Strike : <b>"+
+ce+" CE</b>";
+}
+
+</script>
+
+</body>
+</html>
